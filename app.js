@@ -18,6 +18,7 @@ function render(){
  var tx=$('texts');tx.innerHTML='';
  Ed.p.texts.forEach(function(q,i){var b=el('button','Retirer « '+q.s+' » ('+q.at.toFixed(1)+' s)',tx);b.onclick=function(){Ed.p.texts.splice(i,1);Ed.commit();};});
  $('fmt').value=Ed.p.fmt;$('undo').disabled=!Ed.past.length;$('redo').disabled=!Ed.next.length;
+ if(window.extraRender)extraRender(c,slider);
  ['split','dup','del','left','right','rot'].forEach(function(id){$(id).disabled=!c;});
 }
 /* appui long puis glisser pour réordonner */
